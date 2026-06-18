@@ -176,3 +176,25 @@ export const studentEnrollmentApi = {
   }),
   cancel: (enrollmentId) => request(`/student/enrollments/${enrollmentId}`, { method: 'DELETE' }),
 }
+
+export const studentCatalogApi = {
+  courses: (query) => request(`/student/catalog/courses?${new URLSearchParams(query)}`),
+}
+
+export const studentWishCourseApi = {
+  candidates: (query) => request(`/student/wish-courses/candidates?${new URLSearchParams(query)}`),
+  list: (query) => request(`/student/wish-courses?${new URLSearchParams(query)}`),
+  create: (courseOfferingId) => request('/student/wish-courses', {
+    method: 'POST',
+    body: JSON.stringify({ courseOfferingId }),
+  }),
+  remove: (wishCourseId) => request(`/student/wish-courses/${wishCourseId}`, { method: 'DELETE' }),
+  updateAutoApply: (wishCourseId, autoApply) => request(`/student/wish-courses/${wishCourseId}/auto-apply`, {
+    method: 'PATCH',
+    body: JSON.stringify({ autoApply }),
+  }),
+  checkAutoApply: (year, term) => request('/student/wish-courses/auto-apply/check', {
+    method: 'POST',
+    body: JSON.stringify({ year, term }),
+  }),
+}

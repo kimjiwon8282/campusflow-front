@@ -88,9 +88,11 @@ textarea { resize: vertical; }
 .credit-summary dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .credit-summary b { font-size: 22px; color: var(--accent); }
 .table-scroll { overflow-x: auto; }
+.search-result-scroll { max-height: clamp(320px, 48vh, 560px); overflow: auto; overscroll-behavior: contain; }
 .data-table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 14px; }
 .wide-table { min-width: 1180px; }
 .data-table th { padding: 12px 10px; background: #edf4fa; color: #243b53; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.search-result-scroll .data-table th { position: sticky; top: 0; z-index: 1; }
 .data-table td { padding: 12px 10px; border-bottom: 1px solid #edf2f7; text-align: center; vertical-align: middle; }
 .data-table tbody tr:hover { background: #fbfdff; }
 .text-left { text-align: left !important; }
