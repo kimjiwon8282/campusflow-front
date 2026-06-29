@@ -56,7 +56,6 @@ const tabs = [
         <Panel title="증원 요청 관리" subtitle="교수 요청 승인/반려">
           <div class="table-scroll"><table class="data-table wide-table"><thead><tr><th>번호</th><th>강의 코드</th><th>강의명</th><th>교수</th><th>현재 정원</th><th>요청 정원</th><th>요청 사유</th><th>상태</th><th>처리</th></tr></thead><tbody><tr v-for="request in increaseRequests" :key="request.id"><td>{{ request.id }}</td><td>{{ request.courseCode }}</td><td class="text-left">{{ request.courseName }}</td><td>{{ request.professor }}</td><td>{{ request.current }}</td><td>{{ request.requested }}</td><td class="text-left">{{ request.reason }}</td><td><StatusBadge :status="request.status === 'APPROVED' ? 'ENROLLED' : 'WAITING'" :label="request.status === 'APPROVED' ? '승인' : '대기'" /></td><td><button class="btn btn-sm btn-primary">승인</button><button class="btn btn-sm btn-danger">반려</button></td></tr></tbody></table></div>
         </Panel>
-        <Panel title="자동신청 반영" subtitle="본 수강신청 시작 전 교직원 처리 작업"><p class="section-description">희망과목 자동신청 결과가 DONE인 과목을 실제 수강신청 데이터로 반영하는 API 연결 예정 영역입니다.</p><button class="btn btn-primary">자동신청 반영 실행</button></Panel>
       </section>
     </main>
   </div>
